@@ -92,4 +92,4 @@ def draft_supplier_email(supplier, items):
             return None, "The AI returned an empty draft."
         return text, None
     except OpenAIError as exc:
-        return None, f"AI service error: {type(exc).__name__}"
+        return None, f"AI service error: {type(exc).__name__}: {exc}"
