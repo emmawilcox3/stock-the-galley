@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Log Stock{% endblock %}
+{% block content %}
+<h1>Log Stock</h1>
+
+<form method="post" class="panel validate-form" novalidate>
+  <label>Ingredient
+    <select name="ingredient_id" required>
+      <option value="">Choose one...</option>
+      {% for i in ingredients %}
+        <option value="{{ i.id }}" {% if form.get('ingredient_id')|string == i.id|string %}selected{% endif %}>
+          {{ i.name }} ({{ i.unit }})
+        </option>
+      {% endfor %}
+    </select>
+  </label>
+
+  <div class="radio-row">
+    <label class="check"><input type="radio" name="kind" value="usage"
+      {% if form.get('kind', 'usage') == 'usage' %}checked{% endif %}> Used in the kitchen</label>
+    <label class="check"><input type="radio" name="kind" value="delivery"
+      {% if form.get('kind') == 'delivery' %}checked{% endif %}> Delivery received</label>
+  </div>
+
+  <div class="row">
+    <label>Quantity
+      <input type="number" name="quantity" step="any" min="0.01" required value="{{ form.get('quantity', '') }}">
+    </label>
+    <label>Date
+      <input type="date" name="log_date" max="{{ today }}" required value="{{ form.get('log_date', '') }}">
+    </label>
+  </div>
+
+  <label>Note (optional)
+    <input type="text" name="note" maxlength="200" value="{{ form.get('note', '') }}">
+  </label>
+
+  <div class="actions">
+    <button type="submit" class="btn">Log It</button>
+    <a class="link" href="{{ url_for('dashboard') }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

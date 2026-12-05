@@ -62,8 +62,8 @@ def _seed_demo_data():
     items = [
         ("Kraken Burger Patties", "Meat", "lb", "Salty Dog Meats", 40, 30, 2, 4.50, 4, 0, 18),
         ("Plank Pancake Mix", "Dry Goods", "lb", "Dockside Dry Goods", 80, 25, 3, 1.20, None, 0, 9),
-        ("Seagull Farm Eggs", "Dairy", "dozen", "Seagull Farms", 12, 10, 2, 3.80, 14, 0, 6),
-        ("Cannonball Cheddar", "Dairy", "lb", "Seagull Farms", 25, 10, 2, 5.25, 21, 0, 5),
+        ("Seagull Farm Eggs", "Dairy", "dozen", "Seagull Farms", 9, 10, 2, 3.80, 14, 0, 6),
+        ("Cannonball Cheddar", "Dairy", "lb", "Seagull Farms", 120, 10, 2, 5.25, 21, 0, 5),
         ("Kraken-Sized Buns", "Bakery", "dozen", "Barnacle Bakery", 8, 6, 1, 6.00, 3, 0, 4),
         ("Treasure Chest Nacho Chips", "Dry Goods", "case", "Dockside Dry Goods", 5, 3, 3, 22.00, None, 0, 1.2),
         ("Rum Barrel Root Beer Syrup", "Beverages", "gal", "Grog & Co", 6, 3, 5, 18.00, None, 1, 0.7),

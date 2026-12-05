@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if ingredient_id else 'Add' }} Ingredient{% endblock %}
+{% block content %}
+<h1>{{ 'Edit' if ingredient_id else 'Add' }} Ingredient</h1>
+
+<form method="post" class="panel validate-form" novalidate>
+  <label>Name
+    <input type="text" name="name" maxlength="60" required value="{{ form.get('name', '') }}">
+  </label>
+  <label>Category
+    <input type="text" name="category" maxlength="40" required value="{{ form.get('category', '') }}">
+  </label>
+  <label>Unit (lb, case, gal...)
+    <input type="text" name="unit" maxlength="20" required value="{{ form.get('unit', '') }}">
+  </label>
+  <label>Supplier
+    <input type="text" name="supplier" maxlength="60" required value="{{ form.get('supplier', '') }}">
+  </label>
+
+  <div class="row">
+    <label>Current stock
+      <input type="number" name="current_stock" step="any" min="0" required
+             value="{{ form.get('current_stock', '') }}">
+    </label>
+    <label>Reorder point
+      <input type="number" name="reorder_point" step="any" min="0" required
+             value="{{ form.get('reorder_point', '') }}">
+    </label>
+  </div>
+
+  <div class="row">
+    <label>Supplier lead time (days)
+      <input type="number" name="lead_time_days" step="1" min="0" max="60" required
+             value="{{ form.get('lead_time_days', '') }}">
+    </label>
+    <label>Cost per unit ($)
+      <input type="number" name="cost_per_unit" step="0.01" min="0" required
+             value="{{ form.get('cost_per_unit', '') }}">
+    </label>
+  </div>
+
+  <label>Shelf life in days (leave blank if it doesn't spoil)
+    <input type="number" name="shelf_life_days" step="1" min="1" max="365"
+           value="{{ form.get('shelf_life_days') or '' }}">
+  </label>
+
+  <label class="check">
+    <input type="checkbox" name="weather_sensitive" {% if form.get('weather_sensitive') %}checked{% endif %}>
+    Sells more on hot days (ice, cold drinks)
+  </label>
+
+  <div class="actions">
+    <button type="submit" class="btn">Save Ingredient</button>
+    <a class="link" href="{{ url_for('dashboard') }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

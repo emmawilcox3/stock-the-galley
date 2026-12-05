@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Reorder List{% endblock %}
+{% block content %}
+<h1>Reorder List</h1>
+
+{% if forecast and forecast.high_f >= 85 %}
+<div class="weather">🌤️ Hot forecast ({{ forecast.high_f }}°F): quantities include a weather boost for ice and cold drinks.</div>
+{% endif %}
+
+{% if groups %}
+<div class="actions top-actions">
+  <a class="btn" href="{{ url_for('reorder_csv') }}">⬇ Export CSV</a>
+  <span class="muted">Estimated total: <strong>${{ '%.2f'|format(total) }}</strong></span>
+</div>
+
+{% for supplier, items in groups.items() %}
+<section class="panel supplier" data-supplier="{{ supplier }}">
+  <h2>{{ supplier }}</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Ingredient</th><th>Order</th><th>Est. cost</th><th>Days left</th></tr></thead>
+      <tbody>
+        {% for i in items %}
+        <tr>
+          <td>{{ i.name }}</td>
+          <td>{{ i.suggested_qty }} {{ i.unit }}</td>
+          <td>${{ '%.2f'|format(i.est_cost) }}</td>
+          <td><span class="badge badge-{{ i.status_class }}">{{ i.days_left }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="btn draft-btn" data-url="{{ url_for('draft_email') }}">✉ Draft email with AI</button>
+  </div>
+  <p class="draft-note"></p>
+  <div class="draft hidden">
+    <textarea class="draft-text" rows="12" readonly></textarea>
+    <button type="button" class="btn copy-btn">Copy email</button>
+  </div>
+</section>
+{% endfor %}
+
+{% else %}
+<div class="panel center">
+  <h2>Smooth Sailing!</h2>
+  <p>Nothing needs ordering right now. 🏴‍☠️</p>
+</div>
+{% endif %}
+{% endblock %}

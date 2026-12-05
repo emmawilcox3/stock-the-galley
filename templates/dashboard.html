@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Captain's Dashboard</h1>
+
+{% if forecast %}
+<div class="weather">
+  🌤️ {{ forecast.city }}: high of <strong>{{ forecast.high_f }}°F</strong> in the next 24 hours ({{ forecast.description }}).
+  {% if multiplier > 1 %}<strong>Hot day ahead!</strong> Ice and cold drinks are projected at +20% usage.{% endif %}
+</div>
+{% elif weather_error %}
+<div class="weather weather-off">☁️ {{ weather_error }} Using normal usage rates.</div>
+{% endif %}
+
+<section class="summary">
+  <div class="stat stat-critical"><span class="num">{{ summary.critical }}</span> Abandon Ship!</div>
+  <div class="stat stat-warning"><span class="num">{{ summary.warning }}</span> Running Low</div>
+  <div class="stat stat-ok"><span class="num">{{ summary.ok }}</span> Smooth Sailing</div>
+</section>
+
+<section class="grid">
+  {% for i in items %}
+  <article class="card status-{{ i.status_class }}">
+    <div class="card-head">
+      <h2>{{ i.name }}</h2>
+      <span class="badge badge-{{ i.status_class }}">{{ i.status }}</span>
+    </div>
+    <p class="muted">{{ i.category }} · {{ i.supplier }}</p>
+
+    <div class="big-number">
+      {% if i.days_left is not none %}{{ i.days_left }}<small> days left</small>
+      {% else %}—<small> no usage data</small>{% endif %}
+    </div>
+
+    <ul class="facts">
+      <li>In stock: <strong>{{ i.current_stock|round(1) }} {{ i.unit }}</strong></li>
+      <li>Daily use: <strong>{{ i.avg_daily_usage }} {{ i.unit }}</strong></li>
+      <li>Supplier delivers in: <strong>{{ i.lead_time_days }} day(s)</strong></li>
+    </ul>
+
+    {% if i.suggested_qty > 0 %}
+      <p class="reorder">Order <strong>{{ i.suggested_qty }} {{ i.unit }}</strong>
+        (about ${{ '%.2f'|format(i.est_cost) }})</p>
+    {% endif %}
+    {% if i.spoilage_risk %}
+      <p class="spoil">⚠️ Overstocked: this may spoil before it's used.</p>
+    {% endif %}
+
+    <a class="link" href="{{ url_for('edit_ingredient', ingredient_id=i.id) }}">Edit</a>
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

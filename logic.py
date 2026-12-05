@@ -33,7 +33,7 @@ def analyze_ingredient(row, multiplier=1.0):
 
     # 3. How many days until we run out?
     if avg_daily > 0:
-        days_left = item["current_stock"] / avg_daily
+        days_left = round(item["current_stock"] / avg_daily, 1)
     else:
         days_left = None  # no usage data yet
 
