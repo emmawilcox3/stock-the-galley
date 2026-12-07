@@ -26,17 +26,6 @@ and a nautical-themed interface.
 -   **Weather information** --- Display a weather update on the
     dashboard when the weather integration is configured.
 
-## Screenshots
-
-Add screenshots of the application to your repository and update the
-paths below if you want them to appear in this section.
-
-``` text
-screenshots/
-└── dashboard.png
-```
-
-![Stock the Galley dashboard](screenshots/dashboard.png)
 
 ## Tech Stack
 
@@ -51,7 +40,7 @@ screenshots/
 
 ## Project Structure
 
-``` text
+
 STOCK-THE-GALLEY/
 ├── static/
 │   ├── script.js
